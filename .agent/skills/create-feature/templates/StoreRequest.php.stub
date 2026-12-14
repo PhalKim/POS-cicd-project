@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Modules\{{Module}}\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+final class Store{{Name}}Request extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return $this->user()->can('{{permission}}');
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function rules(): array
+    {
+        return [
+            // 'name_en' => ['required', 'string', 'max:255'],
+            // 'name_km' => ['required', 'string', 'max:255'],
+        ];
+    }
+}

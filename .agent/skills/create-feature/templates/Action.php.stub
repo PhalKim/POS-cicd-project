@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Modules\{{Module}}\Actions;
+
+use Illuminate\Support\Facades\DB;
+
+final class {{Name}}Action
+{
+    /**
+     * One business operation. Keep HTTP concerns out of this class.
+     */
+    public function execute(array $data): mixed
+    {
+        return DB::transaction(function () use ($data) {
+            // 1. Load and lock the records this operation changes.
+            // 2. Enforce business rules; throw a domain exception on failure.
+            // 3. Write all rows.
+            // 4. Dispatch events with ->afterCommit().
+        });
+    }
+}

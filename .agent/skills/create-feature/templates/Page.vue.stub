@@ -1,0 +1,12 @@
+<script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+</script>
+
+<template>
+  <section class="p-4">
+    <h1 class="text-xl font-semibold">{{ t('{{module}}.{{name}}.title') }}</h1>
+    <!-- Loading, empty, error, and success states are all required. -->
+  </section>
+</template>

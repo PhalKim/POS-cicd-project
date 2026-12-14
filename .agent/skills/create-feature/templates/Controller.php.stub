@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Modules\{{Module}}\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+use App\Modules\{{Module}}\Actions\{{Name}}Action;
+use App\Modules\{{Module}}\Http\Requests\Store{{Name}}Request;
+use App\Modules\{{Module}}\Http\Resources\{{Name}}Resource;
+use Illuminate\Http\JsonResponse;
+
+final class {{Name}}Controller extends Controller
+{
+    public function store(Store{{Name}}Request $request, {{Name}}Action $action): JsonResponse
+    {
+        $model = $action->execute($request->validated());
+
+        return {{Name}}Resource::make($model)
+            ->response()
+            ->setStatusCode(201);
+    }
+}

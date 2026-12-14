@@ -1,0 +1,30 @@
+<?php
+
+use App\Models\User;
+
+// Assumes a UserFactory state `withPermission()` that assigns a role with the given permission
+// and attaches the user to a branch. Add it with the first feature that needs it.
+
+it('creates a {{name}} for an authorized user', function () {
+    $user = User::factory()->withPermission('{{permission}}')->create();
+
+    $response = $this->actingAs($user)->postJson('/api/v1/{{route}}', [
+        // valid payload
+    ]);
+
+    $response->assertCreated();
+    // $this->assertDatabaseHas('{{table}}', [...]);
+});
+
+it('rejects a user without permission', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)->postJson('/api/v1/{{route}}', [])->assertForbidden();
+});
+
+it('validates required fields', function () {
+    $user = User::factory()->withPermission('{{permission}}')->create();
+
+    $this->actingAs($user)->postJson('/api/v1/{{route}}', [])
+        ->assertUnprocessable();
+});
