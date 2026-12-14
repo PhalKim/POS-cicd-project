@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+
+@source '../**/*.blade.php';
+@source '../**/*.vue';
+@source '../**/*.ts';
+
+@theme {
+    /* Khmer-first font stack; Khmer labels run 20-40% wider than English. */
+    --font-sans:
+        'Kantumruy Pro', 'Noto Sans Khmer', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+}
