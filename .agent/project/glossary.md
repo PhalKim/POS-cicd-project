@@ -30,3 +30,14 @@ Use these terms in code, UI, and docs. The code name is what appears in tables, 
 | Purchase receiving | ការទទួលទំនិញ | `purchase_receipt` | Goods arriving from a supplier |
 | Supplier | អ្នកផ្គត់ផ្គង់ | `supplier` | Company that sells goods to the shop |
 | Stock adjustment | ការកែតម្រូវស្តុក | `stock_adjustment` | Manual correction after a count, damage, or loss |
+| Dining area | តំបន់ | `dining_area` | A zone of the floor plan, such as indoor, terrace, or VIP room |
+| Table | តុ | `dining_table` | A table guests sit at; free or occupied by one open order |
+| Order | ការកុម្ម៉ង់ | `order` | Dishes requested by a table or a takeaway guest; stays open until paid |
+| Order type | ប្រភេទការកុម្ម៉ង់ | `order_type` | `dine_in` or `takeaway` |
+| Modifier | ជម្រើសបន្ថែម | `modifier` | A change to a dish, such as "no ice" or "extra egg", with an optional price |
+| Kitchen station | ផ្នែកចម្អិន | `kitchen_station` | Where a dish is prepared, such as kitchen, grill, or bar |
+| Kitchen ticket | សំបុត្រផ្ទះបាយ | `kitchen_ticket` | Items from one send, for one station, printed or shown on the kitchen display |
+| Send to kitchen | បញ្ជូនទៅផ្ទះបាយ | `send` | Turn pending items into kitchen tickets |
+| Bill | វិក្កយបត្រគិតលុយ | `bill` | The priced list of an order handed to the guest before payment |
+| Service charge | ថ្លៃសេវា | `service_charge` | Percentage added to dine-in bills, set per branch |
+| Waiter | អ្នករត់តុ | `waiter` | Staff who take orders at the table |

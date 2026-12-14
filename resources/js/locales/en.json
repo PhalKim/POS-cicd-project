@@ -1,0 +1,21 @@
+{
+    "app": {
+        "name": "Restaurant POS",
+        "tagline": "Point of sale for restaurants in Cambodia",
+        "language": "Language"
+    },
+    "system": {
+        "status": {
+            "title": "System status",
+            "checking": "Checking…",
+            "ok": "All systems working",
+            "fail": "Some services are down",
+            "unreachable": "Cannot reach the server",
+            "release": "Release",
+            "database": "Database",
+            "cache": "Cache",
+            "check_ok": "OK",
+            "check_fail": "Down"
+        }
+    }
+}

@@ -23,6 +23,16 @@ Tag v1.2.3 ────► CI ─► tag image :v1.2.3
                      ─► on failure: automatic rollback
 ```
 
+## What runs today
+
+`.github/workflows/ci.yml` runs on every pull request and every push to `main`:
+
+- `backend`: Pint, Larastan, `composer audit`, Pest on MySQL 8, and a migrate → rollback → migrate check.
+- `frontend`: ESLint, Prettier check, vue-tsc, `npm audit --audit-level=high`, Vitest, Vite build.
+- `image`: builds the `production` target of `docker/php/Dockerfile`; on `main` it pushes `ghcr.io/phalkim/pos-cicd-project:<sha>`.
+
+The staging deploy and E2E jobs are not wired yet: the staging server is not chosen (`tasks/backlog.md`). The production image runs PHP-FPM only; the server compose file must also give nginx the image's `public/` directory (shared volume or an nginx image stage) before the first staging deploy.
+
 ## Deploy steps (per server)
 
 Run by `skills/deploy/scripts/deploy.sh <environment> <image_tag>`:

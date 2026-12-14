@@ -4,7 +4,7 @@ This folder is the single source of truth for humans and AI agents working on th
 
 ## Reading order
 
-1. `rules/do-and-dont.md` and `rules/workflow.md`: hard rules. Read before any change.
+1. `rules/do-and-dont.md`, `rules/workflow.md`, and `rules/agent-team.md`: hard rules. Read before any change. Add `rules/database.md` for database work.
 2. `project/overview.md`: goal, users, scope.
 3. `tasks/in-progress.md`: what is being worked on now.
 4. The feature spec in `project/features/` for the task at hand.

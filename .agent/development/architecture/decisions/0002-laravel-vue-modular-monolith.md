@@ -1,6 +1,6 @@
 # 0002. Laravel API with Vue SPA as a modular monolith
 
-**Status:** Proposed
+**Status:** Accepted
 **Date:** 2026-12-14
 
 ## Context
@@ -11,7 +11,7 @@ The POS needs fast delivery of CRUD and business rules, strong transactional con
 
 - One Laravel application exposes a versioned JSON API (`/api/v1`).
 - A Vue 3 + TypeScript SPA, built by Vite and served by the same app, provides the POS and back office.
-- Code is split into modules (Auth, Catalog, Inventory, Sales, Reporting, Settings) inside the monolith, not separate services.
+- Code is split into modules (Auth, Catalog, Dining, Inventory, Sales, Reporting, Settings; Dining per ADR 0003) inside the monolith, not separate services.
 - MySQL is the single database; Redis handles cache and queues.
 
 ## Alternatives considered

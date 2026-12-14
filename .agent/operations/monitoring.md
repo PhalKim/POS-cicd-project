@@ -7,10 +7,10 @@
 `GET /api/v1/health` returns 200 with:
 
 ```json
-{ "status": "ok", "release": "v1.2.3", "checks": { "database": "ok", "redis": "ok", "queue": "ok" } }
+{ "status": "ok", "release": "v1.2.3", "checks": { "database": "ok", "cache": "ok" } }
 ```
 
-Returns 503 when any check fails. Used by deploy scripts, the load balancer, and uptime monitoring (every 1 minute).
+Returns 503 with `"status": "fail"` when any check fails, and logs the failing check at `error`. The cache check writes and reads a key through the default cache store, which is Redis outside tests. A queue check arrives with the first queued job. Used by deploy scripts, the load balancer, and uptime monitoring (every 1 minute).
 
 ## Logs
 
