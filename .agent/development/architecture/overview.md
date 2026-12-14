@@ -38,5 +38,5 @@ Defined in `project/flow/data-flow.md`. Each module lives under `app/Modules/<Mo
 
 - Auth: Laravel Sanctum, SPA cookie mode; PIN login for cashiers at a registered terminal.
 - i18n: Khmer (`km`) and English (`en`) in both backend messages and frontend.
-- Money: integer minor units, `brick/money` for calculation.
+- Money: integer minor units; `App\Support\Money\Money` does conversion and rounding with `brick/math`.
 - Audit: every void, refund, discount approval, price change, and stock adjustment writes an audit log row.

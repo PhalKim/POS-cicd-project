@@ -16,6 +16,33 @@ Login (PIN or password)
   → Close shift (count cash) → shift summary → logout
 ```
 
+## Waiter
+
+```
+Login (PIN)
+  → Floor plan (tables by area: free / occupied / bill printed)
+  → Tap free table → enter guest count → Order screen
+      → Pick dish → choose size and modifiers → add note
+      → Send to kitchen (drinks first, mains later)
+  → Tap occupied table → add items / move table / request bill
+```
+
+## Kitchen staff
+
+```
+Login (PIN) at the kitchen display
+  → Tickets for my station, oldest first
+  → Mark ticket preparing → ready
+```
+
+## Cashier (restaurant)
+
+```
+Floor plan → table with bill requested → print bill
+  → Pay → choose method(s) → confirm → receipt → table is free
+Takeaway → new takeaway order → add items → pay
+```
+
 ## Manager
 
 ```

@@ -1,18 +1,19 @@
 # Folder structure
 
-**Status: Draft.** Target layout once the application is scaffolded.
+**Status: Draft.** Target layout. The skeleton exists; module folders appear as each module is built.
 
 ```
 .
 ├── AGENTS.md                  # Points agents to .agent/README.md
 ├── .agent/                    # Project knowledge for humans and agents
 ├── .github/workflows/         # CI and deploy pipelines
-├── docker/                    # Dockerfiles, nginx and php configs
+├── docker/                    # php/Dockerfile (dev and production targets), nginx config
 ├── docker-compose.yml
 ├── app/
 │   ├── Modules/
 │   │   ├── Auth/
 │   │   ├── Catalog/
+│   │   ├── Dining/            # Tables, orders, kitchen tickets (ADR 0003)
 │   │   ├── Inventory/
 │   │   ├── Sales/
 │   │   │   ├── Actions/       # CompleteSaleAction, VoidSaleAction
@@ -24,9 +25,10 @@
 │   │   │   ├── Listeners/
 │   │   │   ├── Models/
 │   │   │   ├── Policies/
-│   │   │   └── routes.php
+│   │   │   └── routes.php     # Loaded under /api/v1 by routes/api.php
 │   │   ├── Reporting/
 │   │   └── Settings/
+│   ├── Http/Controllers/      # Cross-cutting controllers only, such as HealthController
 │   └── Support/               # Shared helpers: Money, Audit
 ├── database/
 │   ├── factories/
@@ -36,7 +38,7 @@
 │   ├── en/
 │   └── km/
 ├── resources/js/
-│   ├── modules/               # Mirrors backend modules: pos/, catalog/, inventory/...
+│   ├── modules/               # Mirrors backend modules: pos/, dining/, catalog/, inventory/...
 │   │   └── pos/
 │   │       ├── components/
 │   │       ├── pages/
@@ -44,6 +46,8 @@
 │   │       └── api.ts
 │   ├── components/            # Shared UI components
 │   ├── locales/               # en.json, km.json
+│   ├── App.vue                # App shell
+│   ├── i18n.ts                # vue-i18n setup, locale choice
 │   └── app.ts
 ├── tests/
 │   ├── Unit/

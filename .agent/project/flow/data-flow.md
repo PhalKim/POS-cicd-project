@@ -7,11 +7,29 @@
 | Module | Owns | Reads from |
 | --- | --- | --- |
 | Auth | users, roles, permissions, branch membership | — |
-| Catalog | categories, products, variants, prices | — |
+| Catalog | categories, products, variants, prices, modifier groups, modifiers | — |
+| Dining | dining areas, tables, kitchen stations, orders, order items, kitchen tickets | Catalog, Settings |
 | Inventory | stock levels, stock movements, suppliers, purchase receipts | Catalog |
-| Sales | shifts, sales, sale items, payments, refunds | Catalog, Inventory, Settings |
+| Sales | shifts, sales, sale items, payments, refunds | Catalog, Dining, Inventory, Settings |
 | Reporting | read-only queries and exports | Sales, Inventory, Catalog |
 | Settings | branches, exchange rates, tax, receipt templates | — |
+
+## Table order to kitchen
+
+```
+Vue order screen
+  → POST /api/v1/orders/{id}/items   (variant, qty, modifiers, note)
+  → POST /api/v1/orders/{id}/send    (Idempotency-Key)
+  → SendOrderToKitchenAction (DB transaction)
+       ├─ group pending items by kitchen station
+       ├─ write kitchen_tickets, mark items sent
+       └─ dispatch OrderSentToKitchen event
+OrderSentToKitchen listeners (queued):
+  → print ticket at the station printer
+Kitchen display polls GET /api/v1/kitchen-tickets
+```
+
+Paying a bill (`POST /api/v1/orders/{id}/pay`) calls the Sales module's `CompleteSaleAction` with the order's items, then closes the order and frees the table in the same transaction.
 
 ## Checkout
 
