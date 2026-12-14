@@ -1,4 +1,3 @@
-/// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
 import tailwindcss from '@tailwindcss/vite';
@@ -21,9 +20,5 @@ export default defineConfig({
         watch: {
             ignored: ['**/storage/framework/views/**'],
         },
-    },
-    test: {
-        environment: 'jsdom',
-        include: ['resources/js/**/*.spec.ts'],
     },
 });
